@@ -1,6 +1,7 @@
 #pragma once
 #include <Graphics/Window.h>
 #include <Engine/Console.h>
+#include <Core/Level.h>
 #include <cstdint>
 
 namespace Engine
@@ -29,6 +30,7 @@ namespace Engine
 
         Console& console() { return mainConsole; }
         Window& window() { return mainWindow; }
+        Level& level() { return mainLevel; }
         const DeltaTime& time() const { return Time; }
         
     protected:
@@ -44,6 +46,7 @@ namespace Engine
         
         Console mainConsole;
         Window mainWindow;
+        Level mainLevel;
         bool quitRequested = false;
         DeltaTime Time;
     };

@@ -23,6 +23,21 @@ namespace Engine
 		static Console& Get();
 
 		template<typename T>
+		struct is_standard_output : std::false_type {};
+
+		template<>
+		struct is_standard_output<short> : std::true_type {};
+
+		template<>
+		struct is_standard_output<int> : std::true_type {};
+
+		template<>
+		struct is_standard_output<float> : std::true_type {};
+
+		template<>
+		struct is_standard_output<double> : std::true_type {};
+
+		template<typename T>
 		struct is_vector : std::false_type {};
 
 		template<typename T, typename Alloc>
@@ -32,7 +47,7 @@ namespace Engine
 		template<typename T>
 		void Log(const T& content)
 		{
-			if constexpr (std::is_same_v<T, short> || std::is_same_v<T, int>)
+			if constexpr (is_standard_output<T>::value)
 			{
 				std::cout << content << "\n";
 			}
@@ -40,11 +55,6 @@ namespace Engine
 			{
 				std::cout << std::boolalpha << content << "\n";
 			}
-			else if constexpr (std::is_same_v<T, float> || std::is_same_v<T, double>)
-			{
-				std::cout << content << "\n";
-			}
-			// If content can be implicitly converted into std::string
 			else if constexpr (std::is_convertible_v<const T&, std::string>)
 			{
 				std::cout << content << "\n";

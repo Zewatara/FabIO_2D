@@ -1,19 +1,20 @@
 #include "Core/Level.h"
-
-#include "Types/Actor.h"
 #include "Engine/Console.h"
-
-#include <string>
-#include <type_traits>
-#include <typeinfo>
 
 namespace Engine
 {
+	Level::Level()
+	{
+		b2WorldDef worldDef = b2DefaultWorldDef();
+		worldDef.gravity = { worldXGravity, worldYGravity };
 
-    Level::Level()
-    {
-        Console::Get().Warning("level on");
-        CreateObject<Actor>("Hello");
-    }
-	Level::~Level(){}
+		worldLevel = b2CreateWorld(&worldDef);
+
+		Console::Get().System("Creating Box2D world...");
+	}
+
+	Level::~Level()
+	{
+		b2DestroyWorld(worldLevel);
+	}
 }

@@ -6,7 +6,6 @@ namespace Engine
 	{
 
 	public:
-		Object();
 		virtual ~Object() = default;
 	};
 }

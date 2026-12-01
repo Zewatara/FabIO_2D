@@ -22,6 +22,7 @@ namespace Engine
 
 		static Console& Get();
 
+		//Check if log value is directly sent to cout.
 		template<typename T>
 		struct is_standard_output : std::false_type {};
 
@@ -37,6 +38,7 @@ namespace Engine
 		template<>
 		struct is_standard_output<double> : std::true_type {};
 
+		//check if log value is a std::vector
 		template<typename T>
 		struct is_vector : std::false_type {};
 

@@ -2,6 +2,8 @@
 #include "Game.h"
 #include "Engine/Console.h"
 
+#include "Types/Actor.h"
+
 namespace
 {
     class ShooterGame : public Engine::Game
@@ -20,6 +22,7 @@ namespace
         void setup(Engine::Runtime& runtime) override
         {
             runtime.console().System("game setup running...");
+            runtime.level().CreateObject<Engine::Actor>("Hello");
 
             // dar bind aos inputs com o input manager
         }

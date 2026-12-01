@@ -7,7 +7,6 @@ namespace Engine
 	class Actor : public Object
 	{
 	public:
-		Actor();
 		virtual ~Actor() = default;
 	};
 }

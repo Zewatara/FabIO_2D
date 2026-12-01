@@ -1,6 +1,5 @@
 #include <memory>
 #include "Game.h"
-
 namespace
 {
     class ShooterGame : public Engine::Game
@@ -12,13 +11,14 @@ namespace
             config.window.title = "Shooter Game";
             config.window.width = 800;
             config.window.height = 600;
-            config.window.resizable = false;
+            config.window.resizable = true;
             return config;
         }
 
-        void setup(Engine::Runtime& runtime) override
+        void setup(Engine::GameContext& context) override
         {
-            // dar bind aos inputs com o input manager
+            //inputs 
+            (void)context;
         }
     };
 }

@@ -5,9 +5,12 @@
 #include <typeinfo>
 #include <vector>
 #include <memory>
+#include <filesystem>
 
 #include "Types/Actor.h"
 #include <box2d/box2d.h>
+
+#include <nlohmann/json.hpp>
 
 namespace Engine
 {
@@ -34,18 +37,19 @@ namespace Engine
         {
             if constexpr (is_spawnable_object<T>::value)
             {
-                auto object = std::make_unique<T>();
-                levelObjects.push_back(std::move(object));
-
+                Instantiate([]() -> std::unique_ptr<Object>{ return std::make_unique<T>(); }, path);
                 return;
             }
 
             Console::Get().Warning("Attempt to create unsupported object: " + std::string(typeid(T).name()));
         }
+
     private:
         b2WorldId worldLevel = b2_nullWorldId;
         float worldXGravity{ 0.0f };
         float worldYGravity{ 0.0f };
+
+        void Instantiate(std::function<std::unique_ptr<Object>()> objectClass, const std::string& path);
 
         std::vector<std::unique_ptr<Object>> levelObjects;
     };

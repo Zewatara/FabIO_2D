@@ -21,6 +21,7 @@ target_link_libraries(Engine
         OpenGL::GL
         box2d
         glm::glm
+        nlohmann_json::nlohmann_json
 )
 
 if(MSVC)

@@ -22,7 +22,10 @@ namespace
         void setup(Engine::Runtime& runtime) override
         {
             runtime.console().System("game setup running...");
-            runtime.level().CreateObject<Engine::Actor>("Hello");
+            runtime.level().CreateObject<Engine::Actor>("/json/Actors/Actor.json");
+            runtime.level().CreateObject<Engine::Actor>("/json/Actors/Actor.json");
+            runtime.level().CreateObject<Engine::Actor>("/json/Actors/Actor.json");
+            runtime.level().CreateObject<Engine::Actor>("/json/Actors/Actor.json");
 
             // dar bind aos inputs com o input manager
         }

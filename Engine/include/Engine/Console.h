@@ -38,6 +38,9 @@ namespace Engine
 		template<>
 		struct is_standard_output<double> : std::true_type {};
 
+		template<>
+		struct is_standard_output<unsigned __int64> : std::true_type {};
+
 		//check if log value is a std::vector
 		template<typename T>
 		struct is_vector : std::false_type {};

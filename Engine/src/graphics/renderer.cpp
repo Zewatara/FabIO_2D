@@ -292,11 +292,19 @@ namespace Engine
 
         transform = glm::scale(transform, glm::vec3(sprite.size, 1.0f));
 
-        const glm::vec2 uvScale{ sprite.uvMax - sprite.uvMin };
+        const int columns{ std::max(sprite.columnCount, 1) };
+        const int rows{ std::max(sprite.rowCount, 1) };
+
+        const int column{ sprite.frame % columns };
+        const int row{ (sprite.frame / columns) % rows };
+
+        const glm::vec2 uvScale{ 1.0f / columns, 1.0f / rows };
+        
+        const glm::vec2 uvOffset{ column * uvScale.x, 1.0f - (row + 1) * uvScale.y };
 
         glUniformMatrix4fv(transformLocation, 1, GL_FALSE, glm::value_ptr(transform));
         glUniform4fv(colorLocation, 1, glm::value_ptr(sprite.tint));
-        glUniform2fv(uvOffsetLocation, 1, glm::value_ptr(sprite.uvMin));
+        glUniform2fv(uvOffsetLocation, 1, glm::value_ptr(uvOffset));
         glUniform2fv(uvScaleLocation, 1, glm::value_ptr(uvScale));
 
         glActiveTexture(GL_TEXTURE0);

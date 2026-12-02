@@ -11,14 +11,15 @@ namespace Engine
         std::string texturePath{};
 
         glm::vec2 position{ 0.0f, 0.0f };
-        glm::vec2 size{ 1.0f, 1.0f };   
+        glm::vec2 size{ 1.0f, 1.0f };
         float rotationDegrees{ 0.0f };
-        
-        glm::vec2 uvMin{ 0.0f, 0.0f };      // ower-left corner
-        glm::vec2 uvMax{ 1.0f, 1.0f };      // upper-right corner
-        
+
+        int columnCount{ 1 };
+        int rowCount{ 1 };
+        int frame{ 0 };
+
         glm::vec4 tint{ 1.0f, 1.0f, 1.0f, 1.0f };
-        
+
         bool useMagentaColorKey{ true };
     };
 

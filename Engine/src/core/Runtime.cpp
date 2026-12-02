@@ -53,7 +53,7 @@ namespace Engine
             renderer.Clear();
             
             SpriteDrawData sprite;
-            sprite.texturePath = "Game/src/graphics/PULife.bmp";
+            sprite.texturePath = "assets/PULife.bmp";
             sprite.position = glm::vec2{ 500.0f, 500.0f }; // x = 0 , y = 0 // lower-left corner of the window 
             sprite.size = glm::vec2{ 128.0f, 128.0f };
             sprite.useMagentaColorKey = true;

@@ -16,6 +16,8 @@ namespace Engine
 
     int Runtime::Run()
     {
+        mainConsole.System("Engine runtime running...");
+
         // temporario (so pra testes)
         
         Renderer renderer;   // temporario (so pra testes)

@@ -1,6 +1,7 @@
 #pragma once
 #include <memory>
 #include <Engine.h>
+#include "Engine/Console.h"
 
 namespace Engine
 {
@@ -15,7 +16,10 @@ namespace Engine
 		void setWindowTitle(const char* t) { runtime.window().setTitle(t); }
 		int windowWidth() const            { return runtime.window().width(); }
 		int windowHeight() const           { return runtime.window().height(); }
-
+		
+		Console& console() { return runtime.console(); }
+		Level&   level()   { return runtime.level(); }
+		
 	private:
 		Runtime& runtime;
 	};

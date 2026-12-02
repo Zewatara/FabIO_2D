@@ -58,7 +58,17 @@ FetchContent_Declare(
     GIT_SHALLOW    TRUE
 )
 
-FetchContent_MakeAvailable(SDL3 box2d glm)
+# nlohmann/json -- JSON parsing (header-only)
+set(JSON_BuildTests OFF CACHE INTERNAL "")
+set(JSON_Install OFF CACHE INTERNAL "")
+FetchContent_Declare(
+    nlohmann_json
+    GIT_REPOSITORY https://github.com/nlohmann/json.git
+    GIT_TAG        v3.12.0
+    GIT_SHALLOW    TRUE
+)
+
+FetchContent_MakeAvailable(SDL3 box2d glm nlohmann_json)
 
 # GLAD -- OpenGL 3.3 core function loader (pre-generated, lives in external/)
 add_subdirectory(external/glad)

@@ -16,8 +16,8 @@ namespace Engine
 {
     namespace
     {
-        constexpr const char* VertexShaderPath{ "Engine/src/graphics/shaders/VertexShader.glsl" };
-        constexpr const char* FragmentShaderPath{ "Engine/src/graphics/shaders/FragmentShader.glsl" };
+        constexpr const char* VertexShaderPath{ "shaders/VertexShader.glsl" };
+        constexpr const char* FragmentShaderPath{ "shaders/FragmentShader.glsl" };
 
         // Deleter for stb_image, makes sure that the images memory is freed
         // even if an exception is thrown.

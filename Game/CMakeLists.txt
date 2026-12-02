@@ -12,6 +12,20 @@ endif()
 
 # Run from the source tree so relative paths (shaders/, assets/) just work
 set_target_properties(Game PROPERTIES
-    VS_DEBUGGER_WORKING_DIRECTORY   "${CMAKE_SOURCE_DIR}"
-    XCODE_SCHEME_WORKING_DIRECTORY  "${CMAKE_SOURCE_DIR}"
+    VS_DEBUGGER_WORKING_DIRECTORY   "$<TARGET_FILE_DIR:Game>"
+    XCODE_SCHEME_WORKING_DIRECTORY  "$<TARGET_FILE_DIR:Game>"
+)
+
+add_custom_command(TARGET Game POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_CURRENT_SOURCE_DIR}/json"
+        "$<TARGET_FILE_DIR:Game>/json"
+
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_CURRENT_SOURCE_DIR}/assets"
+        "$<TARGET_FILE_DIR:Game>/assets"
+
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${ENGINE_SHADER_DIR}"
+        "$<TARGET_FILE_DIR:Game>/shaders"
 )

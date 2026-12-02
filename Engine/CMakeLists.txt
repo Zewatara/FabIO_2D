@@ -26,6 +26,10 @@ target_link_libraries(Engine
         nlohmann_json::nlohmann_json
 )
 
+set(ENGINE_SHADER_DIR "${CMAKE_CURRENT_SOURCE_DIR}/src/Graphics/shaders"
+    CACHE INTERNAL "Engine shader directory"
+)
+
 if(MSVC)
     target_compile_options(Engine PRIVATE /W4)
 else()

@@ -22,7 +22,7 @@ add_custom_command(TARGET Game POST_BUILD
         "$<TARGET_FILE_DIR:Game>/json"
 
     COMMAND ${CMAKE_COMMAND} -E copy_directory
-        "${CMAKE_SOURCE_DIR}/Engine/src/graphics/shaders"
+        "${CMAKE_SOURCE_DIR}/src/graphics/shaders"
         "$<TARGET_FILE_DIR:Game>/shaders"
 
    COMMAND ${CMAKE_COMMAND} -E copy_directory

@@ -1,12 +1,14 @@
 add_library(Engine STATIC
     src/Engine.cpp
     src/Graphics/Window.cpp
+    src/Graphics/Renderer.cpp
     src/Core/Runtime.cpp
     src/EntryPoint.cpp
     src/Engine/Console.cpp
     src/Core/Level.cpp
     src/Types/Object.cpp
     src/Types/Actor.cpp
+    src/Graphics/Image.cpp
 )
 add_library(Engine::Engine ALIAS Engine)
 

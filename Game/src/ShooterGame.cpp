@@ -15,11 +15,11 @@ namespace
             config.window.title = "Shooter Game";
             config.window.width = 800;
             config.window.height = 600;
-            config.window.resizable = false;
+            config.window.resizable = true;
             return config;
         }
 
-        void setup(Engine::Runtime& runtime) override
+        void setup(Engine::GameContext& context) override
         {
             runtime.console().System("game setup running...");
             runtime.level().CreateObject<Engine::Actor>("/json/Actors/Actor.json");
@@ -28,6 +28,8 @@ namespace
             runtime.level().CreateObject<Engine::Actor>("/json/Actors/Actor.json");
 
             // dar bind aos inputs com o input manager
+            //inputs 
+            (void)context;
         }
     };
 }

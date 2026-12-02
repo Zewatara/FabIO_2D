@@ -4,10 +4,9 @@
 
 namespace Engine
 {
-    struct  EngineConfig
+    struct EngineConfig
     {
         WindowParameters window{};
-        //future settings
-        // EX: AudioParameters
+        // audio aprameters
     };
 }

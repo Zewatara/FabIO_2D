@@ -1,11 +1,10 @@
 #pragma once
 #include <memory>
 
-namespace Engine {
-
-    
-    //default parameters 
-    struct WindowParameters {
+namespace Engine
+{
+    struct WindowParameters
+    {
         int width = 720;
         int height = 720;
         const char* title = "Game";
@@ -13,9 +12,9 @@ namespace Engine {
         bool resizable = true;
     };
 
-    class Window {
+    class Window
+    {
     public:
-        explicit Window(const WindowParameters& desc = {});
         ~Window();
 
         Window(const Window&) = delete;
@@ -23,15 +22,20 @@ namespace Engine {
         Window(Window&&) = delete;
         Window& operator=(Window&&) = delete;
 
-        void pollEvents();
+        // Safe, read-only
         bool shouldClose() const;
-        void swapBuffers();
-
         int width() const;
         int height() const;
         void setTitle(const char* title);
 
     private:
+        // Only the Runtime can create and run the window
+        friend class Runtime;
+
+        explicit Window(const WindowParameters& desc);
+        void pollEvents();
+        void swapBuffers();
+
         struct Impl;
         std::unique_ptr<Impl> pimpl;
     };

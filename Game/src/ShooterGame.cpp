@@ -1,5 +1,6 @@
 #include <memory>
 #include "Game.h"
+#include "Ship.h"
 #include "Engine/Console.h"
 #include "Types/Actor.h"
 
@@ -20,7 +21,9 @@ namespace
 
         void setup(Engine::GameContext& context) override
         {
+            
             context.console().System("game setup running...");
+            context.level().CreateObject<Ship>("json/Actors/Ship.json");
             context.level().CreateObject<Engine::Actor>("/json/Actors/Actor.json");
             context.level().CreateObject<Engine::Actor>("/json/Actors/Actor.json");
             context.level().CreateObject<Engine::Actor>("/json/Actors/Actor.json");

@@ -1,0 +1,11 @@
+{
+  "texturePath": "assets/Ship1.bmp",
+  "spriteTotal": 7,
+  "spriteXNum": 7,
+  "spriteYNum": 1,
+  "x": 300,
+  "y": 200,
+  "width": 128,
+  "height": 128,
+  "rotation": 0
+}

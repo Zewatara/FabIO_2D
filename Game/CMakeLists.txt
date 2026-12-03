@@ -1,5 +1,6 @@
 add_executable(Game
     src/ShooterGame.cpp
+        src/Ship.cpp
 )
 
 target_link_libraries(Game PRIVATE Engine::Engine)

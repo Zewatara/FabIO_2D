@@ -4,7 +4,7 @@
 #include <string>
 #include <vector>
 #include <nlohmann/json.hpp>
-
+#include "Graphics/Renderer.h"
 namespace Engine
 {
     class Object
@@ -17,14 +17,11 @@ namespace Engine
             std::function<void(Object&, const nlohmann::json&)> apply;
         };
         
-	private:
-	friend class Level;
-	};
         virtual ~Object() = default;
         virtual const std::vector<Field>& GetSchema() const = 0;
 
     protected:
-    
+        virtual void OnGameStart(){}
         virtual void Update(float deltaTime) { (void)deltaTime; }
         virtual void FixedUpdate(float fixedDelta) { (void)fixedDelta; }
     
@@ -38,5 +35,12 @@ namespace Engine
                     static_cast<Owner&>(object).*member = value.get<T>();
                 } };
         }
+        
+        virtual void EngineCreated() { OnGameStart(); }
+        virtual void EngineUpdate(float deltaTime) { Update(deltaTime); }
+        virtual void EngineRender(Renderer& renderer) { (void)renderer; }
+        
+        private:
+        friend class Level;
     };
 }

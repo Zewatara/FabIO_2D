@@ -47,6 +47,8 @@ namespace Engine
         void InitWhiteTexture();
         void InitShaders();
         void Destroy() noexcept;
+        
+        virtual void EngineRender(Renderer& renderer) { (void)renderer; }
 
         static unsigned int CompileShader(unsigned int shaderType, const std::string& filePath);
         static std::string MakeTextureKey(const std::string& texturePath, bool useMagentaColorKey);

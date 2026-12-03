@@ -8,6 +8,7 @@
 #include <filesystem>
 
 #include "Types/Actor.h"
+#include "Types/Object.h"
 #include <box2d/box2d.h>
 
 #include <nlohmann/json.hpp>
@@ -49,6 +50,7 @@ namespace Engine
         
         void LevelUpdate(float deltaTime);
         void LevelFixedUpdate(float fixedDelta);
+        void LevelRender(Renderer& renderer);
         
         b2WorldId worldLevel = b2_nullWorldId;
         float worldXGravity{ 0.0f };
@@ -58,5 +60,6 @@ namespace Engine
         void Instantiate(std::function<std::unique_ptr<Object>()> objectClass, const std::string& path);
         
         std::vector<std::unique_ptr<Object>> levelObjects;
+        std::vector<Actor*> actors;
     };
 }

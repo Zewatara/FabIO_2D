@@ -1,6 +1,11 @@
 {
   "texturePath": "hello",
-  "spriteTotal": 1,
+  "spriteTotal": 7,
   "spriteXNum": 1,
-  "spriteYNum": 1
+  "spriteYNum": 1,
+  "x": 500,
+  "y": 500,
+  "width": 128,
+  "height": 128,
+  "rotation": 0
 }

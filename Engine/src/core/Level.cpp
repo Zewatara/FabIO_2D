@@ -78,9 +78,10 @@ namespace Engine
 
     Level::~Level()
     {
-        b2DestroyWorld(worldLevel);
-
+        actors.clear();
         levelObjects.clear();
+        
+        b2DestroyWorld(worldLevel);
     }
 
     void Level::Instantiate(std::function<std::unique_ptr<Object>()> objectClass, const std::string& path)
@@ -98,8 +99,11 @@ namespace Engine
 
         if (!Populate(*object, *data))
             return;
-
+        
+        object->EngineCreated();
+        
         levelObjects.push_back(std::move(object));
+        
         Console::Get().Log(dynamic_cast<Actor*>(levelObjects[0].get())->texturePath);
     }
 
@@ -107,7 +111,7 @@ namespace Engine
 	{
 		for (auto& levelObject : levelObjects)
 		{
-			levelObject->Update(deltaTime);
+			levelObject->EngineUpdate(deltaTime);
 		}
 	}
 
@@ -118,4 +122,10 @@ namespace Engine
 
 		b2World_Step(worldLevel, fixedDelta, 4);
 	}
+    
+    void Level::LevelRender(Renderer& renderer)
+    {
+        for (auto& object : levelObjects)
+            object->EngineRender(renderer);
+    }
 }

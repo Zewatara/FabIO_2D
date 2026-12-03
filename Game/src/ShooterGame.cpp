@@ -21,10 +21,7 @@ namespace
         void setup(Engine::GameContext& context) override
         {
             context.console().System("game setup running...");
-            context.level().CreateObject<Engine::Actor>("/json/Actors/Actor.json");
-            context.level().CreateObject<Engine::Actor>("/json/Actors/Actor.json");
-            context.level().CreateObject<Engine::Actor>("/json/Actors/Actor.json");
-            context.level().CreateObject<Engine::Actor>("/json/Actors/Actor.json");
+            context.level().CreateObject<Engine::Actor>("json/Actors/Actor.json");
 
             // dar bind aos inputs com o input manager
             //inputs 

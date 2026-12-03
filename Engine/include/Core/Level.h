@@ -6,10 +6,11 @@
 #include <vector>
 #include <memory>
 #include <filesystem>
+#include <functional>
+#include <optional>
 
 #include "Types/Actor.h"
 #include <box2d/box2d.h>
-
 #include <nlohmann/json.hpp>
 
 namespace Engine
@@ -23,19 +24,20 @@ namespace Engine
         template<typename T>
         struct is_actor : std::is_base_of<Actor, T> {};
 
-        //temporary check
+        /* temporary check
         template<typename T>
         struct is_object : std::is_base_of<Object, T> {};
 
         // ANY supported spawnable types
         template<typename T>
-        struct is_spawnable_object : std::disjunction<is_actor<T>, is_object<T>>{};
+        struct is_spawnable_object : std::disjunction<is_actor<T>, is_object<T>> {};
+        */
 
-        //Creates supported objects inside the level
+        // Creates supported objects inside the level
         template<typename T>
         void CreateObject(const std::string& path)
         {
-            if constexpr (is_spawnable_object<T>::value)
+            if constexpr (is_actor<T>::value)
             {
                 Instantiate([]() -> std::unique_ptr<Object>{ return std::make_unique<T>(); }, path);
                 return;
@@ -46,9 +48,12 @@ namespace Engine
 
     private:
         b2WorldId worldLevel = b2_nullWorldId;
+
         float worldXGravity{ 0.0f };
         float worldYGravity{ 0.0f };
 
+        std::optional<nlohmann::json> LoadJson(const std::filesystem::path& path);
+        bool Populate(Object& object,const nlohmann::json& data);
         void Instantiate(std::function<std::unique_ptr<Object>()> objectClass, const std::string& path);
 
         std::vector<std::unique_ptr<Object>> levelObjects;

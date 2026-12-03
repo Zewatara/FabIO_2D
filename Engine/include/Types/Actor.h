@@ -11,10 +11,10 @@ namespace Engine
         {
             static const std::vector<Field> schema =
             {
-                MakeField("texturePath", &Actor::texturePath),
-                MakeField("spriteTotal", &Actor::spriteTotal),
-                MakeField("spriteXNum",  &Actor::spriteXNum),
-                MakeField("spriteYNum",  &Actor::spriteYNum),
+                MakeField("texturePath", &Actor::texturePath, true),
+                MakeField("spriteTotal", &Actor::spriteTotal, true),
+                MakeField("spriteXNum",  &Actor::spriteXNum, true),
+                MakeField("spriteYNum",  &Actor::spriteYNum, true),
             };
             return schema;
         }

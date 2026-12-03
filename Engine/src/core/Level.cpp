@@ -18,6 +18,8 @@ namespace Engine
 	Level::~Level()
 	{
 		b2DestroyWorld(worldLevel);
+		
+		levelObjects.clear();
 	}
 
 	void Level::Instantiate(std::function<std::unique_ptr<Object>()> objectClass, const std::string& path)
@@ -26,5 +28,21 @@ namespace Engine
 		levelObjects.push_back(std::move(object));
 
 		Console::Get().Log(levelObjects.size());
+	}
+	
+	void Level::LevelUpdate(float deltaTime)
+	{
+		for (auto& levelObject : levelObjects)
+		{
+			levelObject->Update(deltaTime);
+		}
+	}
+	
+	void Level::LevelFixedUpdate(float fixedDelta)
+	{
+		for (auto& levelObject : levelObjects)
+			levelObject->FixedUpdate(fixedDelta);
+
+		b2World_Step(worldLevel, fixedDelta, 4);
 	}
 }

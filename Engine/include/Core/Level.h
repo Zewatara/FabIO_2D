@@ -45,12 +45,18 @@ namespace Engine
         }
 
     private:
+        friend class Runtime;
+        
+        void LevelUpdate(float deltaTime);
+        void LevelFixedUpdate(float fixedDelta);
+        
         b2WorldId worldLevel = b2_nullWorldId;
         float worldXGravity{ 0.0f };
         float worldYGravity{ 0.0f };
 
+        
         void Instantiate(std::function<std::unique_ptr<Object>()> objectClass, const std::string& path);
-
+        
         std::vector<std::unique_ptr<Object>> levelObjects;
     };
 }

@@ -40,6 +40,10 @@ namespace Engine
         Uint64 last = SDL_GetPerformanceCounter();
         const double freq = static_cast<double>(SDL_GetPerformanceFrequency());
         
+        Level level;
+        constexpr float fixedDelta{ 1.0f / 60.0f };
+        constexpr float maxFrameTime{ 0.25f };
+        float accumulator{ 0.0f };
         
         while (!mainWindow.shouldClose() && !quitRequested)
         {
@@ -50,17 +54,18 @@ namespace Engine
             last = now;
 
             mainWindow.pollEvents();
-
-            // Aqui é o loop principal da engine (o main esta no EntryPoint.cpp
             
-            // Futuramente level->update(Time.delta) etc q dps da udate a todos os objectos no level com update
+            accumulator += std::min(Time.delta, maxFrameTime);
+ 
+            while (accumulator >= fixedDelta)
+            {
+                level.LevelFixedUpdate(fixedDelta);
+                accumulator -= fixedDelta;
+            }
             
-            // o level é q tem o update e o fixed update etc e chama essa funçao a cada ojecto criado no jogo.
-            // ou seija o lvl vai ter uma funçao "spawn" pra criar objectos e dps vai adicionalos a uma lista
-            // dps cada jogo vai ter o seu lvl a ser puchada desta classe tipo shootergamelevel q la vai se 
-            // cirar os objectos q ja tao na cena tipo o player
+            level.LevelUpdate(Time.elapsed);
             
-            ship.Update(Time.delta); // temporario: mais tarde é o level que chama isto
+            ship.Update(Time.delta); // temporario: mais tarde é o level que chama isto em cada animation clip
             
             // Renderer Tests
             renderer.Clear();

@@ -17,5 +17,5 @@ namespace Engine
 			short spriteXnum;
 			short spriteYnum;
 		};
-	};
+	}
 }
